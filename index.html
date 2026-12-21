@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/poker-teacher-app/favicon.svg" />
+    <link rel="apple-touch-icon" href="/poker-teacher-app/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f5132" />
+    <script>
+      // Theme before first paint (no flash): the saved choice, else the device setting. Keep in step with src/theme.ts.
+      (function () {
+        var t;
+        try { t = localStorage.getItem('poker-teacher.theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          try { t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } catch (e) { t = 'dark'; }
+        }
+        var d = document.documentElement;
+        d.setAttribute('data-theme', t);
+        d.style.colorScheme = t;
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f0e2');
+        // Card size (src/cardSize.ts): 'large' or 'xl' scales every playing card.
+        var c;
+        try { c = localStorage.getItem('poker-teacher.cards'); } catch (e) {}
+        if (c === 'large' || c === 'xl') d.setAttribute('data-cards', c);
+      })();
+    </script>
+    <meta name="description" content="Learn poker step by step, from your first hand to expert play. Works offline." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Poker Teacher" />
+    <title>Poker Teacher</title>
+    <script type="module" crossorigin src="/poker-teacher-app/assets/index-2jYkYyON.js"></script>
+    <link rel="stylesheet" crossorigin href="/poker-teacher-app/assets/index-CuLGb9Ad.css">
+  <link rel="manifest" href="/poker-teacher-app/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
